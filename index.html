@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Clay Playground - Free Learning Games for Kids</title>
+<meta name="description" content="Free kids learning games with a soft clay look: counting, adding, ABC, Hindi letters, shapes, colours, spelling, clock reading, memory match and more. Easy and hard levels, stars and stickers.">
+<meta property="og:title" content="Clay Playground - Free learning games for kids">
+<meta property="og:description" content="Free kids learning games with a soft clay look: counting, adding, ABC, Hindi letters, shapes, colours, spelling, clock reading, memory match and more. Easy and hard levels, stars and stickers."><meta property="og:type" content="website">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800&display=swap">
+<style>
+/* Layout: one column; a shelf of four chunky clay tiles, each opens a single-question play board */
+:root{
+  --bg:#dfe6ff; --bg2:#f6dcef; --surface:#f7f5ff; --ink:#2e2459; --muted:#5d5488;
+  --on-clay:#2e2459;
+  --coral:#ff9d94; --butter:#ffd56b; --mint:#8fe0b5; --sky:#92cdff; --grape:#c5adff;
+  --drop:rgba(73,56,140,.32); --shade:rgba(70,35,110,.20); --light:rgba(255,255,255,.75);
+  --display:"Baloo 2","Comic Sans MS",system-ui,sans-serif;
+  --body:"Nunito",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1d1940; --bg2:#33204a; --surface:#322b63; --ink:#f4f1ff; --muted:#c3bbee;
+  --drop:rgba(0,0,0,.5); --shade:rgba(30,10,60,.28); --light:rgba(255,255,255,.3); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1d1940; --bg2:#33204a; --surface:#322b63; --ink:#f4f1ff; --muted:#c3bbee;
+  --drop:rgba(0,0,0,.5); --shade:rgba(30,10,60,.28); --light:rgba(255,255,255,.3); color-scheme:dark}
+*{box-sizing:border-box}
+body{background:linear-gradient(160deg,var(--bg),var(--bg2)) fixed,var(--bg);color:var(--ink);font-family:var(--body);font-weight:600;min-height:100vh;font-size:17px}
+.wrap{max-width:760px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:22px}
+h1,h2{font-family:var(--display);margin:0;line-height:1.1;text-wrap:balance}
+p{margin:0}
+.clay{border:0;border-radius:32px;background:var(--c,var(--surface));box-shadow:0 16px 26px -10px var(--drop),inset -7px -9px 16px var(--shade),inset 7px 9px 16px var(--light)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button.clay{transition:transform .18s cubic-bezier(.3,1.8,.5,1)}
+button.clay:hover{transform:translateY(-4px)}
+button.clay:active{transform:scale(.94)}
+button:focus-visible{outline:4px solid var(--ink);outline-offset:4px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.brand h1{font-size:1.75rem;font-weight:800}
+.tools{display:flex;gap:10px;align-items:center}
+.pill{--c:var(--butter);color:var(--on-clay);border-radius:999px;padding:8px 18px;font-family:var(--display);font-weight:800;font-size:1.2rem;font-variant-numeric:tabular-nums}
+.round{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:var(--on-clay);flex:none}
+.round svg{width:26px;height:26px}
+/* mascot: a little clay blob */
+.blob{--c:var(--grape);width:64px;height:58px;border-radius:52% 48% 46% 54%/58% 56% 44% 42%;position:relative;flex:none}
+.blob i{position:absolute;top:21px;width:10px;height:13px;border-radius:50%;background:var(--on-clay)}
+.blob i:first-child{left:19px}.blob i:nth-child(2){right:19px}
+.blob b{position:absolute;left:50%;top:37px;width:18px;height:9px;margin-left:-9px;border-radius:0 0 18px 18px;background:var(--on-clay)}
+.hello{padding:22px 24px;display:flex;flex-direction:column;gap:6px}
+.hello h2{font-size:clamp(1.7rem,6vw,2.4rem);font-weight:800}
+.hello p{color:var(--muted)}
+.shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.tile{color:var(--on-clay);padding:18px 12px 20px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.tile .art{width:96px;height:96px;border-radius:50%;--c:var(--surface);color:var(--ink);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:2.1rem}
+.tile strong{font-family:var(--display);font-size:1.35rem;line-height:1.1}
+.tile span.sub{font-size:.9rem}
+.bar{display:flex;align-items:center;gap:14px}
+.bar h2{font-size:1.5rem;flex:1;min-width:0}
+.dots{display:flex;gap:8px;justify-content:center}
+.dots i{width:18px;height:18px;border-radius:50%;background:var(--surface);box-shadow:inset -2px -3px 5px var(--shade),inset 2px 3px 5px var(--light),0 3px 6px var(--drop)}
+.dots i.done{background:var(--mint)} .dots i.now{background:var(--butter)}
+.board{padding:24px 16px;display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center}
+.ask{display:flex;align-items:center;gap:12px;justify-content:center}
+.ask p{font-family:var(--display);font-size:clamp(1.3rem,5vw,1.8rem);line-height:1.2;min-width:0}
+.stage{min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%}
+.things{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:360px;font-size:2.8rem;line-height:1.1}
+.big{font-size:6rem;line-height:1.1}
+.word{font-family:var(--display);font-size:2.6rem;letter-spacing:.08em}
+.sum{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;font-family:var(--display);font-size:2.6rem}
+.group{display:flex;flex-direction:column;align-items:center;gap:8px}
+.balls{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;width:104px}
+.ball{width:30px;height:30px;border-radius:50%;box-shadow:0 5px 8px -3px var(--drop),inset -3px -4px 6px var(--shade),inset 3px 4px 6px var(--light)}
+.answers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:100%;max-width:440px}
+.answers.four{grid-template-columns:repeat(2,minmax(0,1fr));max-width:340px}
+.ans{min-height:88px;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:2.4rem;color:var(--on-clay);border-radius:28px}
+.ans svg{width:84px;height:84px;filter:drop-shadow(0 6px 4px var(--drop))}
+.ans.right{--c:var(--mint)!important;animation:hop .5s}
+.ans.wrong{animation:wiggle .4s;opacity:.45}
+@keyframes hop{40%{transform:translateY(-14px) scale(1.08)}}
+@keyframes wiggle{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.msg{font-family:var(--display);font-size:1.4rem;min-height:1.6em}
+.go{--c:var(--mint);color:var(--on-clay);font-family:var(--display);font-weight:800;font-size:1.3rem;padding:14px 28px;border-radius:999px}
+.row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.stars{font-size:3rem;letter-spacing:.1em}
+@media (min-width:620px){.shelf{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.level{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+.level .go{--c:var(--surface);color:var(--ink);font-size:1.1rem;padding:10px 26px}
+.level .go[aria-pressed="true"]{--c:var(--butter);color:var(--on-clay)}
+.stickers{padding:20px 16px;display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center}
+.stickers h2{font-size:1.4rem}
+.slots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;width:100%;max-width:460px}
+.slot{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:clamp(1.4rem,6vw,2.3rem);background:var(--surface);box-shadow:inset 4px 5px 9px var(--shade),inset -4px -5px 9px var(--light);color:var(--muted);font-family:var(--display)}
+.slot.got{background:var(--butter);box-shadow:0 8px 12px -6px var(--drop),inset -4px -5px 9px var(--shade),inset 4px 5px 9px var(--light)}
+.things.many{font-size:2rem;gap:8px}
+.ball.gone{opacity:.3;position:relative}
+.ball.gone::after{content:"\00d7";position:absolute;inset:0;display:grid;place-items:center;color:var(--ink);font:800 1.9rem/1 var(--display)}
+.line{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;font:800 2.4rem var(--display)}
+.line .ball{width:42px;height:42px}
+.ans .ball{width:54px;height:54px}
+.party{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20;display:grid;place-items:center;padding:16px}
+.cheer{--c:var(--surface);padding:22px 30px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;animation:pop .45s cubic-bezier(.3,1.8,.5,1)}
+.cheer .blob{transform:scale(1.5);margin:18px 0;animation:jump .6s ease-in-out infinite alternate}
+.cheer strong{font:800 2.2rem/1.1 var(--display)}
+.cheer span{font:800 1.3rem var(--display)}
+.bit{position:absolute;top:-30px;width:20px;height:20px;box-shadow:inset -3px -3px 5px var(--shade),inset 3px 3px 5px var(--light)}
+@keyframes pop{from{transform:scale(.3)}}
+@keyframes jump{from{transform:scale(1.5) translateY(6px)}to{transform:scale(1.5) translateY(-10px)}}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:18px;align-items:center;padding:22px}
+.hero h2{font-size:clamp(1.7rem,6vw,2.3rem);font-weight:800}
+.hero p{color:var(--muted);margin-top:8px}
+.scene{position:relative;height:170px;border-radius:28px;overflow:hidden;background:var(--sky);box-shadow:inset 5px 6px 12px var(--shade),inset -5px -6px 12px var(--light)}
+.sun{position:absolute;right:16px;top:14px;width:42px;height:42px;border-radius:50%;--c:var(--butter);animation:float 3s ease-in-out infinite alternate}
+.cloud{position:absolute;left:16px;top:26px;width:62px;height:24px;border-radius:99px;background:#fff;box-shadow:18px -10px 0 -3px #fff,inset -3px -4px 6px rgba(70,35,110,.14);animation:drift 7s ease-in-out infinite alternate}
+.hill{position:absolute;left:-30px;right:-30px;bottom:-58px;height:108px;border-radius:50%;background:var(--mint);box-shadow:inset 0 8px 12px var(--light),inset 0 -20px 20px var(--shade)}
+.pal{position:absolute;left:calc(50% - 48px);bottom:22px;width:96px;height:88px;background:none;padding:0;display:grid;place-items:center}
+.pal .blob{display:block;transform:scale(1.5);animation:jump .9s ease-in-out infinite alternate}
+.pal .blob i,.pal .blob b{display:block}
+@keyframes float{to{transform:translateY(10px)}}
+@keyframes drift{to{transform:translateX(50px)}}
+@media (max-width:520px){.hero{grid-template-columns:minmax(0,1fr)}}
+.section{font-size:1.5rem}
+.shelf.fun{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tile .best{font:800 .95rem var(--display);background:var(--surface);color:var(--ink);border-radius:99px;padding:2px 12px}
+.buddy{display:flex;align-items:center;justify-content:center;gap:12px}
+.buddy .msg{margin:0;text-align:left;min-width:0}
+.blob.sad b{border-radius:18px 18px 0 0;top:40px}
+.blob.happy{animation:hop .5s 3}
+.blob.happy b{height:15px;top:35px}
+.sky{position:relative;width:100%;height:360px;overflow:hidden;border-radius:26px;background:var(--sky);box-shadow:inset 6px 8px 14px var(--shade),inset -6px -8px 14px var(--light)}
+.balloon{position:absolute;top:100%;width:19%;background:none;padding:0;min-height:0;display:block}
+.balloon span{display:grid;place-items:center;width:100%;aspect-ratio:5/6;border-radius:50% 50% 48% 48%;font:800 2rem var(--display);color:var(--on-clay);position:relative}
+.balloon span::after{content:"";position:absolute;top:99%;left:50%;width:2px;height:28px;background:var(--on-clay);opacity:.45}
+.balloon.right span{animation:burst .5s forwards}
+.balloon.wrong span{animation:wiggle .4s}
+@keyframes burst{60%{transform:scale(1.5);opacity:1}to{transform:scale(2);opacity:0}}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%;max-width:360px}
+.cards.hard{grid-template-columns:repeat(4,minmax(0,1fr));max-width:440px}
+.card{aspect-ratio:1;border-radius:22px;--c:var(--grape);color:var(--on-clay);font:800 clamp(1.8rem,9vw,2.8rem) var(--display);display:grid;place-items:center;padding:0}
+.card.up{--c:var(--surface);animation:flip .3s}
+.card.matched{--c:var(--mint)}
+@keyframes flip{from{transform:scaleX(.1)}}
+.answers.small .ans{font-size:1.7rem}
+.clockface{width:190px;height:190px;max-width:100%;filter:drop-shadow(0 10px 8px var(--drop))}
+.tip{font-size:.95rem;color:var(--muted)}
+.spellrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.lslot{width:58px;height:66px;border-radius:18px;display:grid;place-items:center;background:var(--surface);box-shadow:inset 5px 6px 10px var(--shade),inset -5px -6px 10px var(--light);font:800 2.3rem var(--display);color:var(--ink)}
+.lslot.on{animation:hop .4s}
+.ans.used{opacity:.25;pointer-events:none}
+@media (max-width:360px){.tile .art{width:78px;height:78px;font-size:1.7rem}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head><body>
+
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="blob clay" aria-hidden="true"><i></i><i></i><b></b></div>
+      <h1>Clay Playground</h1>
+    </div>
+    <div class="tools">
+      <div class="pill clay" aria-label="Stars collected">★ <span id="total">0</span></div>
+      <button id="sound" class="round clay" style="--c:var(--sky)" aria-pressed="true" aria-label="Sound on"></button>
+    </div>
+  </header>
+  <main id="view"></main>
+</div>
+
+<script>
+const view=document.getElementById('view');
+let level='easy', total=0, soundOn=true, game=null, ctx=null, timer=null;
+try{total=+localStorage.getItem('clay-stars')||0;if(localStorage.getItem('clay-level')==='hard')level='hard'}catch(e){}
+const $total=document.getElementById('total'); $total.textContent=total;
+
+const rand=n=>Math.floor(Math.random()*n);
+const pick=a=>a[rand(a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const near=(n,min,max)=>{const s=new Set([n]);while(s.size<3){const v=n+rand(7)-3;if(v>=min&&v<=max)s.add(v)}return shuffle([...s])};
+
+function say(t,lang){
+  if(!soundOn)return;
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=lang||'en-IN';u.rate=.85;u.pitch=1.15;speechSynthesis.speak(u)}catch(e){}
+}
+function beep(notes){
+  if(!soundOn)return;
+  try{
+    ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();
+    notes.forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+i*.11;
+      o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);
+      o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+.22)});
+  }catch(e){}
+}
+
+const STICKERS=['🦄','🚀','🦖','🌈','🐼','🍭','🚂','🦋','👑','🐬','🎨','🏆'];
+const PRAISE=['Yay!','Super!','Well done!','Awesome!','Great job!','You did it!'];
+let best={};
+try{best=JSON.parse(localStorage.getItem('clay-best'))||{}}catch(e){}
+const MEM=[['🐶','Dog'],['🐱','Cat'],['🦁','Lion'],['🐸','Frog'],['🍎','Apple'],['🍌','Banana'],['🚀','Rocket'],['⚽','Ball'],['🌈','Rainbow'],['🐘','Elephant']];
+function award(n){
+  const before=Math.floor(total/5);total+=n;$total.textContent=total;
+  try{localStorage.setItem('clay-stars',total)}catch(e){}
+  const after=Math.floor(total/5);return after>before?STICKERS[after-1]||'':'';
+}
+const buddyHTML=text=>`<div class="buddy"><div class="blob clay" id="buddy" aria-hidden="true"><i></i><i></i><b></b></div><p class="msg" id="msg" aria-live="polite">${text}</p></div>`;
+function react(mood,text){const b=document.getElementById('buddy');b.classList.remove('sad','happy');void b.offsetWidth;if(mood)b.classList.add(mood);document.getElementById('msg').textContent=text}
+const topBar=name=>`<div class="bar"><button class="clay round" style="--c:var(--coral)" id="back" aria-label="Back to all games"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>${name}</h2></div>`;
+function memory(){
+  const hard=level==='hard',pairs=hard?8:6;
+  const cards=shuffle(shuffle([...MEM]).slice(0,pairs).flatMap(x=>[x,x]));
+  view.innerHTML=`<div style="display:flex;flex-direction:column;gap:18px">${topBar(GAMES.memory.name)}
+    <section class="clay board"><div class="ask"><p>Find the matching pairs</p></div>
+      <div class="cards ${hard?'hard':''}">${cards.map((c,i)=>`<button class="clay card" data-i="${i}" aria-label="Hidden card ${i+1}">?</button>`).join('')}</div>
+      ${buddyHTML('Tap two cards!')}</section></div>`;
+  document.getElementById('back').onclick=()=>{location.hash=''};
+  say('Find the matching pairs');
+  let open=[],done=0,moves=0,lock=false;
+  view.querySelectorAll('.card').forEach(el=>el.onclick=()=>{
+    if(lock||el.classList.contains('up'))return;
+    const [e,w]=cards[el.dataset.i];el.textContent=e;el.classList.add('up');el.setAttribute('aria-label',w);beep([600]);
+    open.push(el);if(open.length<2)return;
+    moves++;const [a,b]=open;open=[];
+    if(a.textContent===b.textContent){
+      a.classList.add('matched');b.classList.add('matched');done++;beep([523,659,784]);say(w);react('happy',`${w}! A pair!`);
+      if(done===pairs){const stars=moves<=pairs+3?3:moves<=pairs*2?2:1,sticker=award(stars);
+        party('You did it!',`+${stars} ★`,sticker);timer=setTimeout(()=>{unparty();finish(stars,3,true)},2000)}
+    }else{
+      lock=true;react('sad','Not the same. Try again!');
+      timer=setTimeout(()=>{[a,b].forEach(c=>{c.textContent='?';c.classList.remove('up');c.setAttribute('aria-label',`Hidden card ${+c.dataset.i+1}`)});lock=false;react('','Tap two cards!')},1000);
+    }
+  });
+}
+function unparty(){document.querySelectorAll('.party').forEach(e=>e.remove())}
+function party(word,note,sticker){
+  unparty();
+  const el=document.createElement('div');el.className='party';el.setAttribute('aria-hidden','true');
+  el.innerHTML=`<div class="clay cheer">${sticker?`<div class="big">${sticker}</div>`:'<div class="blob clay"><i></i><i></i><b></b></div>'}<strong>${sticker?'New sticker!':word}</strong><span>${note}</span></div>`;
+  document.body.appendChild(el);
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const c=['--coral','--butter','--mint','--sky','--grape'];
+    for(let i=0;i<60;i++){
+      const b=document.createElement('i');b.className='bit';
+      b.style.cssText=`left:${rand(100)}%;background:var(${c[i%5]});border-radius:${pick(['50%','6px','50% 0'])}`;
+      el.appendChild(b);
+      b.animate([{transform:'translate(0,0) rotate(0)'},{transform:`translate(${rand(160)-80}px,${innerHeight+60}px) rotate(${rand(900)-450}deg)`}],{duration:1200+rand(900),delay:rand(350),easing:'cubic-bezier(.3,.2,.7,1)',fill:'forwards'});
+    }
+  }
+}
+
+const speaker=on=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/>'+(on?'<path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>':'<path d="M17 9l5 6M22 9l-5 6"/>')+'</svg>';
+const soundBtn=document.getElementById('sound');
+soundBtn.innerHTML=speaker(true);
+soundBtn.onclick=()=>{soundOn=!soundOn;soundBtn.innerHTML=speaker(soundOn);soundBtn.setAttribute('aria-pressed',soundOn);soundBtn.setAttribute('aria-label',soundOn?'Sound on':'Sound off');if(!soundOn){try{speechSynthesis.cancel()}catch(e){}}};
+
+const SHAPES={
+  circle:'<circle cx="50" cy="50" r="42"/>',
+  square:'<rect x="11" y="11" width="78" height="78" rx="14"/>',
+  triangle:'<path d="M50 12 91 84H9z" stroke-width="10" stroke-linejoin="round"/>',
+  star:'<path d="M50 9 61 37 91 39 68 58 76 88 50 71 24 88 32 58 9 39 39 37z" stroke-width="8" stroke-linejoin="round"/>',
+  heart:'<path d="M50 88C20 68 8 52 8 35 8 22 18 13 30 13c9 0 16 5 20 12 4-7 11-12 20-12 12 0 22 9 22 22 0 17-12 33-42 53z"/>'
+};
+const COLORS={red:'#ef5350',blue:'#3f8cf0',green:'#35b866',yellow:'#f7b919'};
+const shapeSVG=(s,c)=>`<svg viewBox="0 0 100 100" fill="${COLORS[c]}" stroke="${COLORS[c]}" stroke-width="0" aria-hidden="true">${SHAPES[s]}<ellipse cx="38" cy="36" rx="11" ry="7" fill="#fff" stroke="none" opacity=".55" transform="rotate(-30 38 36)"/></svg>`;
+
+const COUNTABLE=[['🍎','apples'],['🐟','fish'],['⭐','stars'],['🎈','balloons'],['🐥','chicks'],['🌸','flowers']];
+const WORDS=[['🍎','Apple'],['⚽','Ball'],['🐱','Cat'],['🐶','Dog'],['🐘','Elephant'],['🐟','Fish'],['🍇','Grapes'],['🏠','House'],['🍦','Ice cream'],['🪁','Kite'],['🦁','Lion'],['🌙','Moon'],['🍊','Orange'],['🐷','Pig'],['🐰','Rabbit'],['☀️','Sun'],['🌳','Tree'],['☂️','Umbrella'],['🦓','Zebra']];
+
+const GAMES={
+  count:{name:'Counting',sub:'How many?',color:'var(--coral)',art:'123',
+    make(){const max=level==='hard'?20:10,n=1+rand(max),[e,w]=pick(COUNTABLE);
+      return{key:w+n,ask:`How many ${w}?`,stage:`<div class="things ${n>10?'many':''}" role="img" aria-label="${n} ${w}">${`<span>${e}</span>`.repeat(n)}</div>`,
+        options:near(n,1,max).map(v=>({html:v,label:v,ok:v===n})),yay:`${n} ${w}!`}}},
+  letters:{name:'ABC Letters',sub:'First letter',color:'var(--butter)',art:'Abc',
+    make(){const [e,w]=pick(WORDS),l=w[0];const s=new Set([l]);while(s.size<(level==='hard'?4:3))s.add(pick(WORDS)[1][0]);
+      return{key:w,ask:`${w} starts with which letter?`,show:'Which letter is missing?',stage:`<div class="big" role="img" aria-label="${w}">${e}</div><div class="word">_${w.slice(1)}</div>`,
+        four:s.size===4,plain:true,options:shuffle([...s]).map(v=>({html:v,label:v,ok:v===l})),yay:`${l} for ${w}!`}}},
+  shapes:{name:'Shapes',sub:'Shape and colour',color:'var(--mint)',art:'▲●',
+    make(){const names=Object.keys(SHAPES),cols=Object.keys(COLORS),s=pick(names),c=pick(cols);
+      const s2=pick(names.filter(x=>x!==s)),c2=pick(cols.filter(x=>x!==c));
+      const opts=[[s,c],[s2,c],[s,c2],[s2,c2]];
+      return{key:s+c,ask:`Tap the ${c} ${s}`,stage:'',four:true,
+        options:shuffle(opts).map(([a,b])=>({html:shapeSVG(a,b),label:`${b} ${a}`,ok:a===s&&b===c})),yay:`Yes, a ${c} ${s}!`}}},
+  adding:{name:'Adding',sub:'Small sums',color:'var(--sky)',art:'2+3',
+    make(){const m=level==='hard'?9:5,a=1+rand(m),b=1+rand(m),n=a+b;
+      const g=(k,c)=>`<div class="group"><div class="balls">${`<i class="ball" style="background:var(${c})"></i>`.repeat(k)}</div><span>${k}</span></div>`;
+      return{key:a+'+'+b,ask:`What is ${a} plus ${b}?`,stage:`<div class="sum">${g(a,'--coral')}<span>+</span>${g(b,'--sky')}</div>`,
+        options:near(n,2,2*m).map(v=>({html:v,label:v,ok:v===n})),yay:`${a} + ${b} = ${n}`}}},
+  takeaway:{name:'Take Away',sub:'Minus sums',color:'var(--grape)',art:'5−2',
+    make(){const m=level==='hard'?12:6,a=2+rand(m-1),b=1+rand(a),n=a-b;
+      return{key:a+'-'+b,ask:`${a} take away ${b}. How many are left?`,stage:`<div class="sum"><div class="balls" style="width:220px">${'<i class="ball" style="background:var(--coral)"></i>'.repeat(n)}${'<i class="ball gone" style="background:var(--coral)"></i>'.repeat(b)}</div></div><div class="word">${a} − ${b}</div>`,
+        options:near(n,0,m).map(v=>({html:v,label:v,ok:v===n})),yay:`${a} − ${b} = ${n}`}}},
+  hindi:{name:'हिंदी अक्षर',sub:'पहला अक्षर',color:'var(--coral)',art:'अआ',
+    make(){const [e,w]=pick(HINDI),l=w[0];const s=new Set([l]);while(s.size<(level==='hard'?4:3))s.add(pick(HINDI)[1][0]);
+      return{key:w,lang:'hi-IN',ask:`${w}। पहला अक्षर कौन सा है?`,show:'पहला अक्षर कौन सा है?',stage:`<div class="big" role="img" aria-label="${w}">${e}</div><div class="word">_${w.slice(1)}</div>`,
+        four:s.size===4,plain:true,options:shuffle([...s]).map(v=>({html:v,label:v,ok:v===l})),yay:`${l} से ${w}`}}},
+  animals:{name:'Animals',sub:'Who says it?',color:'var(--mint)',art:'🐮',
+    make(){const t=pick(ANIMALS),opts=shuffle([t,...shuffle(ANIMALS.filter(a=>a!==t)).slice(0,level==='hard'?3:2)]);
+      return{key:t[1],ask:`Who says ${t[2]}?`,stage:`<div class="word">“${t[2]}!”</div>`,four:opts.length===4,plain:true,
+        options:opts.map(a=>({html:a[0],label:a[1],ok:a===t})),yay:`The ${t[1]} says ${t[2]}!`}}},
+  pattern:{name:'Patterns',sub:'What comes next?',color:'var(--butter)',art:'●▲●',
+    make(){const [x,y,z]=shuffle(['coral','butter','mint','sky','grape']);
+      const unit=level==='hard'?pick([[x,x,y],[x,y,y],[x,y,z]]):[x,y];
+      const len=unit.length*2+rand(unit.length),seq=Array.from({length:len},(_,i)=>unit[i%unit.length]),next=unit[len%unit.length];
+      const ball=c=>`<i class="ball" style="background:var(--${c})"></i>`;
+      return{key:seq.join()+next,ask:'What colour comes next?',stage:`<div class="line" role="img" aria-label="${seq.map(c=>CNAME[c]).join(', ')}">${seq.map(ball).join('')}<span>?</span></div>`,
+        plain:true,options:shuffle([x,y,z]).map(c=>({html:ball(c),label:CNAME[c],ok:c===next})),yay:`Yes, ${CNAME[next]}!`}}},
+  balloon:{fun:true,name:'Balloon Pop',sub:'Pop the right one',color:'var(--sky)',art:'🎈',
+    make(){const num=Math.random()<.5,pool=num?Array.from({length:level==='hard'?20:9},(_,i)=>String(i+1)):[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];
+      const opts=shuffle([...pool]).slice(0,5),t=pick(opts),kind=num?'number':'letter';
+      return{key:t,balloons:true,ask:`Pop the ${kind} ${t}`,stage:'',options:opts.map(v=>({html:v,label:v,ok:v===t})),yay:`Pop! That is ${t}.`}}},
+  memory:{fun:true,name:'Memory Match',sub:'Find the pairs',color:'var(--grape)',art:'🃏',custom:memory},
+  spell:{name:'Spell It',sub:'Tap the letters',color:'var(--butter)',art:'C_T',custom:spell},
+  clock:{name:'Clock',sub:'Tell the time',color:'var(--coral)',art:'🕒',
+    make(){const hard=level==='hard',h=1+rand(12),m=hard?pick([0,30]):0,mm=String(m).padStart(2,'0');
+      const fmt=(a,b)=>`${a}:${String(b).padStart(2,'0')}`;
+      const ang=(d,l)=>{const r=(d-90)*Math.PI/180;return[50+l*Math.cos(r),50+l*Math.sin(r)]};
+      const nums=Array.from({length:12},(_,i)=>{const[x,y]=ang((i+1)*30,36);return`<text x="${x}" y="${y+4}" text-anchor="middle" style="font:800 11px var(--display);fill:var(--ink)">${i+1}</text>`}).join('');
+      const[hx,hy]=ang(h*30+m/2,22),[mx,my]=ang(m*6,33);
+      const svg=`<svg class="clockface" viewBox="0 0 100 100" role="img" aria-label="Clock showing ${fmt(h,m)}"><circle cx="50" cy="50" r="47" style="fill:var(--surface);stroke:var(--coral);stroke-width:5"/>${nums}<line x1="50" y1="50" x2="${mx}" y2="${my}" style="stroke:var(--grape);stroke-width:3;stroke-linecap:round"/><line x1="50" y1="50" x2="${hx}" y2="${hy}" style="stroke:var(--ink);stroke-width:5.5;stroke-linecap:round"/><circle cx="50" cy="50" r="4" style="fill:var(--ink)"/></svg>`;
+      let opts;
+      if(!hard)opts=near(h,1,12).map(v=>({html:v,label:`${v} o'clock`,ok:v===h}));
+      else{const set=new Set([fmt(h,m)]);while(set.size<3)set.add(fmt(pick([h,h,1+rand(12)]),pick([0,30])));
+        opts=shuffle([...set]).map(k=>({html:k,label:k,ok:k===fmt(h,m)}))}
+      return{key:fmt(h,m),small:hard,ask:hard?'What time does the clock show?':`What time is it? ___ o'clock`,
+        stage:svg+`<p class="tip">${hard?'Long hand on 6 means half past.':'The short hand shows the hour.'}</p>`,options:opts,yay:hard?`It is ${fmt(h,m)}!`:`It is ${h} o'clock!`}}},
+  colours:{name:'Colours',sub:'Name the colour',color:'var(--sky)',art:'🎨',
+    make(){const t=pick(COLOUR_Q),n=level==='hard'?3:2,seen=new Set([t[2]]),opts=[t];
+      for(const c of shuffle([...COLOUR_Q])){if(opts.length>n)break;if(!seen.has(c[2])){seen.add(c[2]);opts.push(c)}}
+      return{key:t[1],four:opts.length===4,plain:true,ask:`What colour ${/s$/.test(t[1])?'are':'is'} the ${t[1]}?`,stage:`<div class="big" role="img" aria-label="${t[1]}">${t[0]}</div>`,
+        options:shuffle(opts).map(c=>({html:`<i class="ball" style="background:${c[3]}"></i>`,label:c[2],ok:c[2]===t[2]})),yay:`The ${t[1]} ${/s$/.test(t[1])?'are':'is'} ${t[2]}!`}}},
+  body:{name:'My Body',sub:'Eyes, ears, nose',color:'var(--mint)',art:'👀',
+    make(){const t=pick(BODY),opts=shuffle([t,...shuffle(BODY.filter(b=>b!==t)).slice(0,level==='hard'?3:2)]);
+      return{key:t[1],four:opts.length===4,plain:true,ask:`Which one do we ${t[2]} with?`,stage:'',
+        options:opts.map(b=>({html:b[0],label:b[1],ok:b===t})),yay:`We ${t[2]} with our ${t[1]}!`}}}
+};
+const COLOUR_Q=[['🍌','banana','yellow','#f7b919'],['🍎','apple','red','#ef5350'],['🥦','broccoli','green','#35b866'],['🍊','orange','orange','#ff9a3c'],['🍇','grapes','purple','#9b6bf0'],['🫐','blueberries','blue','#3f8cf0'],['🐻','bear','brown','#a0643c'],['🌸','flower','pink','#ff7eb6'],['🍓','strawberry','red','#ef5350'],['🐸','frog','green','#35b866'],['🌻','sunflower','yellow','#f7b919']];
+const BODY=[['👀','eyes','see'],['👂','ears','hear'],['👃','nose','smell'],['👄','mouth','taste'],['✋','hands','clap'],['🦶','feet','walk']];
+const SPELL_E=[['🐱','CAT'],['🐶','DOG'],['☀️','SUN'],['🐷','PIG'],['🎩','HAT'],['🚌','BUS'],['🥤','CUP'],['🛏️','BED'],['🐞','BUG'],['🦊','FOX']];
+const SPELL_H=[['🐸','FROG'],['🦆','DUCK'],['🦁','LION'],['🐟','FISH'],['🌳','TREE'],['⭐','STAR'],['🌙','MOON'],['🍰','CAKE'],['🍎','APPLE'],['🐴','HORSE'],['🐯','TIGER'],['🏠','HOUSE']];
+function spell(){
+  const g=GAMES.spell,words=shuffle([...(level==='hard'?SPELL_H:SPELL_E)]).slice(0,5);let r=0,won=0;
+  const next=()=>{
+    if(r>=5){finish(won,5);return}
+    const[e,w]=words[r];let tiles=shuffle([...w]);
+    for(let k=0;k<9&&tiles.join('')===w;k++)tiles=shuffle([...w]);
+    view.innerHTML=`<div style="display:flex;flex-direction:column;gap:18px">${topBar(g.name)}
+      <div class="dots" role="img" aria-label="Word ${r+1} of 5">${[0,1,2,3,4].map(i=>`<i class="${i<r?'done':i===r?'now':''}"></i>`).join('')}</div>
+      <section class="clay board"><div class="ask"><p>Spell the word</p><button class="clay round" style="--c:var(--grape)" id="hear" aria-label="Hear the word">${speaker(true)}</button></div>
+        <div class="stage"><div class="big" role="img" aria-label="${w}">${e}</div></div>
+        <div class="spellrow" aria-label="Your word">${[...w].map(()=>'<span class="lslot"></span>').join('')}</div>
+        <div class="answers ${w.length===4?'four':''}">${tiles.map(c=>`<button class="clay ans" style="--c:var(--butter)" data-l="${c}">${c}</button>`).join('')}</div>
+        ${buddyHTML('Tap the letters in order!')}</section></div>`;
+    document.getElementById('back').onclick=()=>{location.hash=''};
+    const slots=[...view.querySelectorAll('.lslot')];let pos=0,missed=false;
+    const hear=()=>say(`Spell ${w.toLowerCase()}`);
+    document.getElementById('hear').onclick=hear;hear();
+    view.querySelectorAll('.ans').forEach(b=>b.onclick=()=>{
+      if(pos>=w.length)return;
+      if(b.dataset.l!==w[pos]){missed=true;b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),450);react('sad','Oops, try another letter!');beep([220,180]);return}
+      slots[pos].textContent=w[pos];slots[pos].classList.add('on');b.classList.add('used');beep([440+pos*110]);pos++;
+      if(pos<w.length){react('','Good! Next letter.');return}
+      beep([523,659,784,1046,784,1046]);const praise=pick(PRAISE);
+      react('happy',`${w[0]+w.slice(1).toLowerCase()}! ${missed?'':'★'}`);
+      let sticker='';if(!missed){won++;sticker=award(1)}
+      say(`${praise} ${w.toLowerCase()}`);party(praise,`${w[0]+w.slice(1).toLowerCase()}${missed?'':' +1 ★'}`,sticker);
+      timer=setTimeout(()=>{unparty();r++;next()},2300);
+    });
+  };
+  next();
+}
+const HINDI=[['🥭','आम'],['🪷','कमल'],['🐰','खरगोश'],['🪴','गमला'],['🏠','घर'],['🥄','चम्मच'],['☂️','छतरी'],['🚢','जहाज'],['🍉','तरबूज'],['🚰','नल'],['🪁','पतंग'],['🐐','बकरी'],['🐟','मछली'],['🔨','हथौड़ा']];
+const ANIMALS=[['🐮','cow','Moo'],['🐶','dog','Woof'],['🐱','cat','Meow'],['🦆','duck','Quack'],['🐑','sheep','Baa'],['🦁','lion','Roar'],['🐸','frog','Ribbit'],['🐝','bee','Buzz'],['🐷','pig','Oink']];
+const CNAME={coral:'red',butter:'yellow',mint:'green',sky:'blue',grape:'purple'};
+
+function home(){
+  game=null;
+  const got=Math.min(STICKERS.length,Math.floor(total/5));
+  const tiles=fun=>Object.entries(GAMES).filter(([,g])=>!!g.fun===fun).map(([id,g])=>`<button class="clay tile" style="--c:${g.color}" data-go="${id}"><span class="clay art" aria-hidden="true">${g.art}</span><strong>${g.name}</strong><span class="sub">${g.sub}</span>${best[id]?`<span class="best">Best ★ ${best[id]}</span>`:''}</button>`).join('');
+  view.innerHTML=`<div style="display:flex;flex-direction:column;gap:22px">
+    <section class="clay hero"><div><h2>Hi! I am Gullu. Let's play!</h2><p>Win stars, open stickers and learn something new.</p></div>
+      <div class="scene"><span class="sun clay"></span><span class="cloud"></span><span class="hill"></span><button class="pal" id="pal" aria-label="Say hello to Gullu"><span class="blob clay"><i></i><i></i><b></b></span></button></div></section>
+    <div class="level" role="group" aria-label="Level">${['easy','hard'].map(l=>`<button class="clay go" data-level="${l}" aria-pressed="${l===level}">${l==='easy'?'Easy':'Hard'}</button>`).join('')}</div>
+    <h2 class="section">Play time</h2><div class="shelf fun">${tiles(true)}</div>
+    <h2 class="section">Learn</h2><div class="shelf">${tiles(false)}</div>
+    <section class="clay stickers"><h2>My stickers</h2>
+      <div class="slots">${STICKERS.map((e,i)=>`<div class="slot ${i<got?'got':''}">${i<got?e:'?'}</div>`).join('')}</div>
+      <p>${got<STICKERS.length?`${5-total%5} more ★ for the next sticker`:'You collected every sticker!'}</p></section></div>`;
+  document.getElementById('pal').onclick=()=>{beep([660,880,990]);say(pick(['Hello friend!','You are a star!','Let us play!','I like learning with you!']))};
+  view.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{beep([520,660]);location.hash=b.dataset.go});
+  view.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>{level=b.dataset.level;try{localStorage.setItem('clay-level',level)}catch(e){}beep([520,660]);view.querySelectorAll('[data-level]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+}
+
+function start(id){clearTimeout(timer);unparty();game={id,round:0,won:0,seen:new Set()};GAMES[id].custom?GAMES[id].custom():question()}
+
+function question(){
+  const g=GAMES[game.id];let q,tries=0;
+  do{q=g.make()}while(game.seen.has(q.key)&&++tries<30);
+  game.seen.add(q.key);
+  view.innerHTML=`<div style="display:flex;flex-direction:column;gap:18px">
+    ${topBar(g.name)}
+    <div class="dots" role="img" aria-label="Question ${game.round+1} of 5">${[0,1,2,3,4].map(i=>`<i class="${i<game.round?'done':i===game.round?'now':''}"></i>`).join('')}</div>
+    <section class="clay board">
+      <div class="ask"><p>${q.show||q.ask}</p><button class="clay round" style="--c:var(--grape)" id="hear" aria-label="Hear the question">${speaker(true)}</button></div>
+      ${q.stage?`<div class="stage">${q.stage}</div>`:''}
+      ${q.balloons
+        ?`<div class="sky">${q.options.map((o,i)=>`<button class="ans balloon" style="left:${1+i*20}%" data-i="${i}" aria-label="${o.label}"><span class="clay" style="--c:var(--${['coral','butter','mint','surface','grape'][i]})">${o.html}</span></button>`).join('')}</div>`
+        :`<div class="answers ${q.four?'four':''} ${q.small?'small':''}">${q.options.map((o,i)=>`<button class="clay ans" style="--c:${q.stage===''||g===GAMES.pattern?'var(--surface)':g.color}" data-i="${i}" aria-label="${o.label}">${o.html}</button>`).join('')}</div>`}
+      ${buddyHTML('Tap your answer!')}
+    </section></div>`;
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  view.querySelectorAll('.balloon').forEach((b,i)=>{
+    if(still){b.style.top=(40+i%2*130)+'px';return}
+    const d=6000+rand(2500);
+    b.animate([{transform:'translateY(0)'},{transform:'translateY(-480px)'}],{duration:d,iterations:Infinity,delay:-d*((i*2%5)/5+.1)});
+  });
+  document.getElementById('back').onclick=()=>{location.hash=''};
+  document.getElementById('hear').onclick=()=>say(q.ask,q.lang);
+  say(q.ask,q.lang);
+  let missed=false,solved=false;
+  view.querySelectorAll('.ans').forEach(b=>b.onclick=()=>{
+    if(solved)return;
+    const o=q.options[b.dataset.i];
+    if(!o.ok){missed=true;b.classList.add('wrong');b.disabled=true;react('sad','Oops, try again!');beep([220,180]);say('Try again');return}
+    view.querySelectorAll('.balloon').forEach(x=>x.getAnimations().forEach(a=>a.pause()));
+    solved=true;b.classList.add('right');beep([523,659,784,1046,784,1046]);
+    const praise=pick(PRAISE);let sticker='';
+    react('happy',q.yay+(missed?'':' ★'));
+    if(!missed){game.won++;sticker=award(1)}
+    say(q.lang?`शाबाश! ${q.yay}`:`${praise} ${q.yay}`,q.lang);
+    party(praise,q.yay+(missed?'':' +1 ★'),sticker);
+    timer=setTimeout(()=>{unparty();game.round++;game.round<5?question():finish()},2300);
+  });
+}
+
+function finish(n=game.won,max=5,quiet=false){
+  const id=game.id;
+  if(n>(best[id]||0)){best[id]=n;try{localStorage.setItem('clay-best',JSON.stringify(best))}catch(e){}}
+  const line=n===max?'Perfect! Full stars!':n>=max*.6?'Great job!':'Good try! Play again to win more.';
+  view.innerHTML=`<section class="clay board">
+    <div class="blob clay" aria-hidden="true" style="transform:scale(1.6);margin:24px 0"><i></i><i></i><b></b></div>
+    <h2>${line}</h2>
+    <div class="stars" aria-label="${n} stars out of ${max}">${'★'.repeat(n)}${'☆'.repeat(max-n)}</div>
+    <div class="row"><button class="clay go" id="again">Play again</button><button class="clay go" style="--c:var(--butter)" id="all">All games</button></div>
+  </section>`;
+  say(line);beep([523,659,784,1046]);
+  if(!quiet&&n>=max*.6)party(line,`${n} out of ${max}`);
+  timer=setTimeout(unparty,2300);
+  document.getElementById('again').onclick=()=>start(id);
+  document.getElementById('all').onclick=()=>{location.hash=''};
+}
+
+function route(){
+  clearTimeout(timer);unparty();
+  const id=location.hash.slice(1);
+  Object.hasOwn(GAMES,id)?start(id):home();
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+route();
+</script>
+
+</body></html>
